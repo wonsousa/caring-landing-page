@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>서울사회연대경제돌봄네트워크 서사봄넷</title>
+    <!-- 부드럽고 가독성 좋은 서체 로드 -->
+    <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;500;700&display=swap" rel="stylesheet">
+    <!-- 직관적인 플랫 아이콘 라이브러리 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background-color: #fafdf6; /* 깔끔하고 밝은 친환경 웜톤 배경 */
+            color: #2c3e50;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* 상단 바 영역 (image_a6f9d5.png 디자인 반영) */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 10%;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-bottom: 1px solid #eef5e5;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+        }
+
+        .logo {
+            font-family: 'Gowun Batang', serif;
+            font-size: 22px;
+            font-weight: 700;
+            color: #2b7a4b;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span {
+            font-family: 'Noto Sans KR', sans-serif;
+            font-size: 11px;
+            background-color: #fef08a;
+            color: #854d0e;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #556b2f;
+            font-weight: 500;
+            font-size: 15px;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #87d37c;
+        }
+
+        .btn-action {
+            background-color: #ffde6a;
+            color: #4a3b00;
+            padding: 10px 24px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 14px;
+            box-shadow: 0 4px 10px rgba(255, 222, 106, 0.3);
+            transition: all 0.3s;
+        }
+
+        /* 메인 히어로 섹션 */
+        .hero {
+            padding: 160px 10% 60px 10%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            min-height: 80vh;
+            background: linear-gradient(180deg, #fffbec 0%, #fafdf6 100%);
+        }
+
+        .hero-text {
+            flex: 1;
+            max-width: 500px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background-color: #e6f7eb;
+            color: #1b5e20;
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .hero-text h1 {
+            font-family: 'Gowun Batang', serif;
+            font-size: 38px;
+            font-weight: 700;
+            line-height: 1.4;
+            color: #1e3a1e;
+            margin-bottom: 25px;
+        }
+
+        .hero-text h1 span {
+            color: #2b7a4b;
+            border-bottom: 5px solid #ffde6a;
+        }
+
+        .hero-image-container {
+            flex: 1.2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .hero-image {
+            width: 100%;
+            max-width: 680px;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+            border: 8px solid white;
+        }
+
+        .image-caption {
+            font-size: 13px;
+            color: #7f8c8d;
+            font-weight: 500;
+        }
+
+        /* 슬라이드 섹션 - 초록색 대형 슬라이드 및 유기적 전환 인터페이스 */
+        .slide-section {
+            padding: 40px 10% 80px 10%;
+            background-color: #fafdf6;
+            display: flex;
+            justify-content: center;
+        }
+
+        .slide-container {
+            width: 100%;
+            max-width: 1100px;
+            background-color: #2b7a4b; /* 가이드라인에 맞춘 초록색 슬라이드 배경 */
+            border-radius: 24px;
+            padding: 60px 50px;
+            color: white;
+            position: relative;
+            box-shadow: 0 15px 35px rgba(43, 122, 75, 0.15);
+        }
+
+        /* 슬라이드 개별 아이템 박스 정의 */
+        .slide-content-view {
+            position: relative;
+            min-height: 280px;
+        }
+
+        .slide-item {
+            display: none; /* 기본 숨김 */
+            animation: fadeIn 0.5s ease-in-out forwards;
+        }
+
+        .slide-item.active {
+            display: block; /* 활성화된 카드만 노출 */
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0.2; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .slide-top-tag {
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            color: #ffde6a; /* 따뜻한 노란색 포인트 단어 */
+            margin-bottom: 30px;
+        }
+
+        .slide-main-title {
+            font-family: 'Gowun Batang', serif;
+            font-size: 42px;
+            font-weight: 700;
+            line-height: 1.4;
+            margin-bottom: 25px;
+            word-break: keep-all;
+        }
+
+        .slide-sub-desc {
+            font-size: 15px;
+            font-weight: 300;
+            color: #e2f0d9;
+            margin-bottom: 35px;
+            line-height: 1.6;
+            max-width: 850px;
+            word-break: keep-all;
+        }
+
+        .btn-slide-action {
+            display: inline-block;
+            background-color: white;
+            color: #2b7a4b;
+            padding: 13px 32px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 15px;
+            transition: all 0.2s;
+        }
+
+        .btn-slide-action:hover {
+            background-color: #ffde6a;
+            color: #4a3b00;
+            transform: translateY(-2px);
+        }
+
+        /* 컨트롤 패널 인터페이스 (좌하단 위치 정렬) */
+        .slide-controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-top: 40px;
+        }
+
+        .control-arrow {
+            width: 38px;
+            height: 38px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .control-arrow:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+            border-color: white;
+        }
+
+        .slide-indicators {
+            display: flex;
+            gap: 6px;
+            margin-left: 10px;
+        }
+
+        .indicator-dot {
+            width: 12px;
+            height: 3px;
+            background-color: rgba(255, 255, 255, 0.3);
+            border-radius: 2px;
+            transition: all 0.3s;
+        }
+
+        .indicator-dot.active {
+            background-color: #ffde6a;
+            width: 24px;
+        }
+
+        /* 단계별 정보 연결 섹션 */
+        .flow-section {
+            padding: 80px 10%;
+            text-align: center;
+            background-color: #ffffff;
+        }
+
+        .section-title {
+            font-family: 'Gowun Batang', serif;
+            font-size: 26px;
+            color: #1e3a1e;
+            margin-bottom: 50px;
+        }
+
+        .flow-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .flow-card {
+            background: #fafdf6;
+            border: 1px solid #e1efe0;
+            border-radius: 20px;
+            padding: 35px 25px;
+            width: 250px;
+            text-align: center;
+        }
+
+        .icon-wrapper {
+            width: 65px;
+            height: 65px;
+            background-color: #fffdec;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px auto;
+            color: #ca8a04;
+            font-size: 28px;
+        }
+
+        .flow-card:nth-child(5) .icon-wrapper {
+            background-color: #e6f7eb;
+            color: #2b7a4b;
+        }
+
+        .flow-card h3 {
+            font-family: 'Gowun Batang', serif;
+            font-size: 18px;
+            margin-bottom: 12px;
+            color: #2c3e50;
+        }
+
+        .flow-card p {
+            font-size: 13.5px;
+            color: #6a7b6a;
+            line-height: 1.5;
+        }
+
+        .step-arrow {
+            font-size: 28px;
+            color: #b1cfb0;
+            animation: pulseArrow 2s infinite;
+        }
+
+        @keyframes pulseArrow {
+            0%, 100% { transform: translateX(0); opacity: 0.6; }
+            50% { transform: translateX(6px); opacity: 1; }
+        }
+
+        @media (max-width: 1024px) {
+            header { padding: 15px 5%; }
+            nav { display: none; }
+            .hero {
+                flex-direction: column-reverse;
+                padding-top: 120px;
+                text-align: center;
+            }
+            .hero-text { max-width: 100%; }
+            .slide-card { padding: 40px 30px; }
+            .slide-main-title { font-size: 28px; }
+            .flow-container { flex-direction: column; }
+            .step-arrow { transform: rotate(90deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 상단 바 영역 (로고 우측 배지 텍스트 '서사봄넷' 적용 완료) -->
+    <header>
+        <div class="logo">
+            서울사회연대경제돌봄네트워크 <span>서사봄넷</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#purpose">01 취지</a></li>
+                <li><a href="#photo">02 현장 스케치</a></li>
+                <li><a href="#slide">03 핵심 가치</a></li>
+                <li><a href="#roadmap">04 추진 단계</a></li>
+            </ul>
+        </nav>
+        <a href="#join" class="btn-action">연대 참여하기</a>
+    </header>
+
+    <!-- 메인 히어로 영역 -->
+    <section class="hero" id="purpose">
+        <div class="hero-text">
+            <div class="hero-badge">● 2026 서울 사회적경제 새로운 도약</div>
+            <h1>돌봄의 힘,<br><span>사회적경제</span>에서 찾다</h1>
+        </div>
+        
+        <!-- 이미지 하단 캡션 멘트 적용 완료 -->
+        <div class="hero-image-container" id="photo">
+            <img src="퍼포먼스.JPG" alt="출범식 응원 퍼포먼스" class="hero-image">
+            <div class="image-caption">2025년 10월 1일 출범식 광경</div>
+        </div>
+    </section>
+
+    <!-- 인터랙티브 슬라이드 구현 섹션 -->
+    <section class="slide-section" id="slide">
+        <div class="slide-container">
+            <div class="slide-content-view">
+                
+                <!-- 슬라이드 ①: 사람과 사람 잇기 -->
+                <div class="slide-item active">
+                    <div class="slide-top-tag">돌봄_사람과 사람 잇기</div>
+                    <h2 class="slide-main-title">혼자 시작하지 않도록.<br>작게라도 앞으로.</h2>
+                    <p class="slide-sub-desc">서사봄넷은 서울시민을 위한 통합돌봄이 자리잡을 수 있도록 자치구에서 사회연대경제 돌봄 네트워크의 발전을 지원합니다.</p>
+                    <a href="#intro" class="btn-slide-action">단체소개</a>
+                </div>
+
+                <!-- 슬라이드 ②: 사람과 사회 잇기 (추가 완료) -->
+                <div class="slide-item">
+                    <div class="slide-top-tag">② 돌봄_사람과 사회 잇기</div>
+                    <h2 class="slide-main-title">돌봄이 사회를 바꿉니다.<br>함께할수록 더 단단하게.</h2>
+                    <p class="slide-sub-desc">돌봄은 사람과 사회를 잇는 공공의 관계입니다. 서사봄넷은 사회연대경제와 함께 지속가능한 돌봄 생태계를 만들어갑니다.</p>
+                    <a href="#business" class="btn-slide-action">사업소개</a>
+                </div>
+
+                <!-- 슬라이드 ③: 제도와 일상 잇기 (추가 완료) -->
+                <div class="slide-item">
+                    <div class="slide-top-tag">③ 돌봄_제도와 일상 잇기</div>
+                    <h2 class="slide-main-title">좋은 제도가<br>삶에 닿도록.</h2>
+                    <p class="slide-sub-desc">제도와 현장, 의료와 돌봄, 민간과 행정을 연결하여 서울 시민의 일상 속에서 통합돌봄이 실현되도록 함께합니다.</p>
+                    <a href="#policy" class="btn-slide-action">정책보기</a>
+                </div>
+
+            </div>
+            
+            <!-- 슬라이드 이동 화살표 및 바 인디케이터 제어 장치 -->
+            <div class="slide-controls">
+                <div class="control-arrow" onclick="changeSlide(-1)"><i class="bi bi-chevron-left"></i></div>
+                <div class="control-arrow" onclick="changeSlide(1)"><i class="bi bi-chevron-right"></i></div>
+                <div class="slide-indicators">
+                    <div class="indicator-dot active"></div>
+                    <div class="indicator-dot"></div>
+                    <div class="indicator-dot"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 단계별 화살표 및 플랫 아이콘 섹션 -->
+    <section class="flow-section" id="roadmap">
+        <h2 class="section-title">함께 만드는 돌봄 네트워크 발전 단계</h2>
+        <div class="flow-container">
+            <div class="flow-card">
+                <div class="icon-wrapper"><i class="bi bi-balloon-heart-fill"></i></div>
+                <h3>1. 네트워크 출범</h3>
+                <p>지역사회 돌봄 주체들이 모여 연대의 초석을 다집니다.</p>
+            </div>
+            <div class="step-arrow"><i class="bi bi-arrow-right-short"></i></div>
+            <div class="flow-card">
+                <div class="icon-wrapper"><i class="bi bi-people-fill"></i></div>
+                <h3>2. 정책 및 의제 발굴</h3>
+                <p>현장의 목소리를 모아 실효성 있는 구조를 제안합니다.</p>
+            </div>
+            <div class="step-arrow"><i class="bi bi-arrow-right-short"></i></div>
+            <div class="flow-card">
+                <div class="icon-wrapper"><i class="bi bi-shield-heart-fill"></i></div>
+                <h3>3. 통합 돌봄 완성</h3>
+                <p>소외 없는 사회 연대의 지속가능한 생태계를 조성합니다.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 슬라이드 쇼 상호작용 제어 자바스크립트 -->
+    <script>
+        let currentSlideIndex = 0;
+        const slideItems = document.querySelectorAll('.slide-item');
+        const dots = document.querySelectorAll('.indicator-dot');
+
+        function renderSlide(index) {
+            if (index >= slideItems.length) currentSlideIndex = 0;
+            else if (index < 0) currentSlideIndex = slideItems.length - 1;
+            else currentSlideIndex = index;
+
+            slideItems.forEach((item, i) => {
+                item.classList.toggle('active', i === currentSlideIndex);
+                dots[i].classList.toggle('active', i === currentSlideIndex);
+            });
+        }
+
+        function changeSlide(direction) {
+            renderSlide(currentSlideIndex + direction);
+        }
+    </script>
+</body>
+</html>
